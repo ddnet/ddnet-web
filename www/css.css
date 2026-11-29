@@ -412,6 +412,7 @@ br {
 
 .blockreleases {
   display: inline-block;
+  vertical-align: top;
   max-width: 100%;
   font-size: 88%;
   text-align: left;
