@@ -102,7 +102,7 @@ menu-extern: subnav
   <div id="communities-table-container"><noscript><p>Please enable JavaScript to see the list of communities.</p></noscript></div>
   <script type="text/javascript">
     async function LoadCommunities() {
-      const Response = await fetch('https://info.ddnet.org/info');
+      const Response = await fetch('https://master1.ddnet.org/ddnet/15/servers.json');
       const Container = document.getElementById('communities-table-container');
       if(!Response.ok) {
         const ErrorParagraph = document.createElement('p');
@@ -116,22 +116,46 @@ menu-extern: subnav
       TableElement.classList.add('communitiestable');
 
       const HeaderRow = document.createElement('tr');
-      ['Community', 'Contact (external links)'].forEach(HeaderText => {
+      ['Community', 'Servers', 'Players', 'Contact (external links)'].forEach(HeaderText => {
         const HeaderCell = document.createElement('th');
         HeaderCell.textContent = HeaderText;
         HeaderRow.appendChild(HeaderCell);
       });
       TableElement.appendChild(HeaderRow);
 
+      let Communities = Array();
       for(const Community of Data['communities']) {
+        const CommunityServers = Data['servers'].filter((Server) => Server['community'] === Community['id'] && Server['info']['passworded'] == false);
+        Communities.push({
+          name: Community['name'],
+          icon_url: Community['icon']['url'],
+          contact_urls: Community['contact_urls'],
+          server_count: CommunityServers.length,
+          player_count: CommunityServers
+                          .map((Server) => (Server['info']['clients'] || []).filter((Client) => Client['is_player'] == true).length)
+                          .reduce((Accumulator, Count) => Accumulator + Count, 0)
+        });
+      }
+      Communities.sort((CommunityA, CommunityB) => CommunityB['player_count'] - CommunityA['player_count']);
+      for(const Community of Communities) {
         const CommunityRow = document.createElement('tr');
 
         const CommunityCell = document.createElement('td');
         const CommunityIcon = document.createElement('img');
-        CommunityIcon.src = Community['icon']['url'];
+        const CommunityName = document.createElement('span');
+        CommunityIcon.src = Community['icon_url'];
+        CommunityName.appendChild(document.createTextNode(Community['name']));
         CommunityCell.appendChild(CommunityIcon);
-        CommunityCell.appendChild(document.createTextNode(Community['name']));
+        CommunityCell.appendChild(CommunityName);
         CommunityRow.appendChild(CommunityCell);
+
+        const ServersCell = document.createElement('td');
+        ServersCell.appendChild(document.createTextNode(Community['server_count']))
+        CommunityRow.appendChild(ServersCell);
+
+        const PlayersCell = document.createElement('td');
+        PlayersCell.appendChild(document.createTextNode(Community['player_count']))
+        CommunityRow.appendChild(PlayersCell);
 
         const ContactCell = document.createElement('td');
         const ContactList = document.createElement('ul');

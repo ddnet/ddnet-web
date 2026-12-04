@@ -189,6 +189,7 @@ h1 {
 .communitiestable img {
   height: 24px;
   margin: 0px 8px 0px 4px;
+  user-select: none;
 }
 
 .communitiestable ul {
