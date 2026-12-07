@@ -171,10 +171,15 @@ h1 {
   border-radius: 100%;
 }
 
+#communities-table-container {
+  overflow-x: auto;
+}
+
 .communitiestable {
   margin: 15px 0 10px 0;
   width: 100%;
   border: 1px solid #777;
+  white-space: nowrap;
 }
 
 .communitiestable td, .communitiestable th {
@@ -190,6 +195,10 @@ h1 {
   height: 24px;
   margin: 0px 8px 0px 4px;
   user-select: none;
+}
+
+.communitiestable span {
+  white-space: normal;
 }
 
 .communitiestable ul {
