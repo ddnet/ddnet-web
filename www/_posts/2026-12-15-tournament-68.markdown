@@ -5,7 +5,7 @@ permalink: /news/tournament-68/
 tag: current
 ---
 
-It's time for another great tournament! We will play the brand-new Event (★★★★★) map Abyssicle by [PRO_Gaming1921](https://ddnet.org/mappers/PRO-95-Gaming1921/):
+It's time for another great tournament! We will play the brand-new Event (★★★★★) map Abyssicle by [PRO_Gaming1921](https://ddnet.org/mappers/PRO-95-Gaming1921/) (rework of [Abyss](https://ddnet.org/maps/Abyss/) by [Aoe](https://ddnet.org/mappers/Aoe/)):
 
 [<img class="demo" src="/assets/Abyssicle.png" width="1440" height="900" loading="lazy" />](/tournaments/68/)
 
