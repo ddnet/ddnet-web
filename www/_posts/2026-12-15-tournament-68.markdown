@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Christmas Tournament (#68): Abyssicle by PRO_Gaming1921
+title: "Christmas Tournament (#68): Abyssicle by PRO_Gaming1921"
 permalink: /news/tournament-68/
 tag: current
 ---
@@ -9,6 +9,6 @@ It's time for another great tournament! We will play the brand-new Event (★★
 
 [<img class="demo" src="/assets/Abyssicle.png" width="1440" height="900" loading="lazy" />](/tournaments/68/)
 
-The Tournament will be played on Sunday, December 23 at 19:00 CET on special Tournament servers in every DDNet location! No one has seen the map yet, first finish wins!
+The Tournament will be played on Wednesday, December 23 at 19:00 CET on special Tournament servers in every DDNet location! No one has seen the map yet, first finish wins!
 
 Thanks to [PRO_Gaming1921](https://ddnet.org/mappers/PRO-95-Gaming1921/), [paproninja](https://ddnet.org/mappers/paproninja/) & [wee](https://ddnet.org/mappers/wee/) for design as well as [catseyenebulous](https://ddnet.org/mappers/catseyenebulous/) for testing the map! The results will later be available on the [Tournament page](/tournaments/68/).
