@@ -4,6 +4,144 @@ title: Downloads - DDraceNetwork
 ---
 <div class="block">
 <h2 id="downloads">Downloads</h2>
+<h3 id="20.3"><a href="#20.3">DDNet 20.3</a></h3>
+<div class="dlfiles">
+  2026-12-23<br/><br/>
+  <ul>
+    <li><a href="DDNet-20.3-win64.zip">Windows&nbsp;64bit</a></li>
+    <li><a href="DDNet-20.3-win-arm64.zip">Windows&nbsp;ARM</a></li>
+    <li><a href="DDNet-20.3-win32.zip">Windows&nbsp;32bit</a></li>
+    <li><a href="DDNet-20.3-linux_x86.tar.xz">Linux&nbsp;x86</a></li>
+    <li><a href="DDNet-20.3-linux_x86_64.tar.xz">Linux&nbsp;x86-64</a></li>
+    <li><a href="DDNet-20.3-macos.dmg">macOS (arm64&nbsp;&amp;&nbsp;x86-64)</a></li>
+    <li><a href="DDNet-20.3.apk">Android</a></li>
+    <li><a href="DDNet-20.3-emscripten.tar.xz">Emscripten (WASM)</a> (<a href="https://client.ddnet.org/20.3/">Launch</a>)</li>
+    <li><a href="DDNet-20.3.tar.xz">Source</a></li>
+  </ul>
+</div>
+<div class="dlinfo">
+  <strong>Changelog</strong>
+  <ul>
+    <li>[Client] <strong>Use predicted freezetime for freezebars</strong> [<strong>Teero888</strong>]</li>
+    <li>[Client] <strong>Keep multi-viewing on death on solo-servers</strong> [<strong>AssassinTee</strong>]</li>
+    <li>[Server] <strong>Add tele-weapon practice/rcon commands</strong> [<strong>qxdFox</strong>]</li>
+    <li>[Client] Continue multi-viewing players whose x or y axis has value 0 [<strong>AssassinTee</strong>]</li>
+    <li>[Client] Add echo_config command to print config variable values in the chat [<strong>Liber142</strong>]</li>
+    <li>[Client] Allow 1024 max damage indicators [<strong>qxdFox</strong>]</li>
+    <li>[Client] Unload map renderer on disconnect to reduce peak memory usage [<strong>Robyt3</strong>]</li>
+    <li>[Client] Drop a design layer's tiles once they are on the GPU [<strong>ByFox213</strong>]</li>
+    <li>[Client] Various optimization of server browser [<strong>Robyt3</strong>]</li>
+    <li>[Client] Optimize envelope rendering: avoid repeated search for envelope items, avoid repeated envelope time evaluation [<strong>Robyt3</strong>]</li>
+    <li>[Client] Various cleanup and minor optimization of old tiles layer rendering [<strong>Robyt3</strong>]</li>
+    <li>[Client] Avoid image data allocation and copy when loading PNG [<strong>Robyt3</strong>]</li>
+    <li>[Client] Avoid duplicate FavoriteCommunities calls rendering menu bar [<strong>Robyt3</strong>]</li>
+    <li>[Client] Avoid unnecessary IntersectCharacter for predicted projectiles [<strong>Robyt3</strong>]</li>
+    <li>[Client] Re-download community icons regardless of file modified time [<strong>Robyt3</strong>]</li>
+    <li>[Client] Remove broken freeze flake particles from laser appearance settings [<strong>Robyt3</strong>]</li>
+    <li>[Client] Add log message to log dropped layers in the rendering [<strong>AssassinTee</strong>]</li>
+    <li>[Client] Log correct target filename for marked auto demos [<strong>Robyt3</strong>]</li>
+    <li>[Client] Escape libnotify notification body text [<strong>Robyt3</strong>]</li>
+    <li>[Client] Fix auto-restarting race demo on kill</li>
+    <li>[Client] Fix console auto-completion for config variables [<strong>Liber142</strong>]</li>
+    <li>[Client] Fix console_page_top command only scrolling up one page [<strong>Robyt3</strong>]</li>
+    <li>[Client] Fix various issues of emoticon selector and spectator mode [<strong>Robyt3</strong>]</li>
+    <li>[Client] Fix various issues with ghost loading and recording [<strong>Robyt3</strong>]</li>
+    <li>[Client] Fix moderator alerts not shown when received on dummy connection [<strong>Robyt3</strong>]</li>
+    <li>[Client] Fix client port settings not working anymore on launch [<strong>Robyt3</strong>]</li>
+    <li>[Client] Fix client crash when adding duplicate favorite address, fix possible truncation of favorite 0.7 server addresses [<strong>Robyt3</strong>]</li>
+    <li>[Client] Fix client crash on maps with invalid physics layer data [<strong>Robyt3</strong>]</li>
+    <li>[Client] Fix client prediction crash due to entity removal during traversal [<strong>Robyt3</strong>]</li>
+    <li>[Client] Fix crash rendering tile layers on OpenGL 3.0 [<strong>ByFox213</strong>]</li>
+    <li>[Client] Fix Emscripten client crash on parsing invalid HTTP request date [<strong>Robyt3</strong>]</li>
+    <li>[Client] Fix use-after-free when using bind that unbinds itself [<strong>Robyt3</strong>]</li>
+    <li>[Client] Fix OOB read when rendering jump indicator quad containers, add assertions for quad container rendering [<strong>Robyt3</strong>]</li>
+    <li>[Client] Fix undefined behavior when quickly toggling client console [<strong>Robyt3</strong>]</li>
+    <li>[Client] Fix predicted projectile owner heuristic depending on entity order [<strong>Robyt3</strong>]</li>
+    <li>[Editor] Add undo and redo quick actions to the editor [<strong>GertyX1k</strong>]</li>
+    <li>[Editor] Invert color of selected quad points [<strong>qxdFox</strong>]</li>
+    <li>[Editor] Change quad-render-selection and split up quad interaction logic and drawing [<strong>AssassinTee</strong>]</li>
+    <li>[Editor] Various minor optimization of editor [<strong>Robyt3</strong>]</li>
+    <li>[Editor] Avoid more std::map lookups recording tile history state changes [<strong>Robyt3</strong>]</li>
+    <li>[Editor] Fix editor assertion crash when using disabled quick action [<strong>Robyt3</strong>]</li>
+    <li>[Editor] Fix editor file browser refreshing every frame that F5 is pressed [<strong>Robyt3</strong>]</li>
+    <li>[Editor] Fix bogus game tile map history entry recorded in automapper [<strong>Robyt3</strong>]</li>
+    <li>[Client&amp;Server] Fix inconsistency between server and predicted explosions [<strong>Robyt3</strong>]</li>
+    <li>[Client&amp;Server] Fix freeze bullets not being destroyed when leaving game layer [<strong>Robyt3</strong>]</li>
+    <li>[Client&amp;Server] Track ninja hits with a bitset on server and prediction [<strong>ByFox213</strong>]</li>
+    <li>[Client&amp;Server] Improve consistency of config commands and their log messages [<strong>Robyt3</strong>]</li>
+    <li>[Client&amp;Server] Execute reset immediately instead of storing command [<strong>Robyt3</strong>]</li>
+    <li>[Client&amp;Server] Ensure each map has exactly one version item [<strong>Robyt3</strong>]</li>
+    <li>[Client&amp;Server] Ensure datafile item offsets are aligned with int [<strong>Robyt3</strong>]</li>
+    <li>[Client&amp;Server] Optimize listing directories and reading file times on Windows [<strong>Robyt3</strong>]</li>
+    <li>[Client&amp;Server] Disallow CONIN$ and CONOUT$ filenames [<strong>Robyt3</strong>]</li>
+    <li>[Client&amp;Server] Fix str_valid_filename reserved name check with trailing space [<strong>Robyt3</strong>]</li>
+    <li>[Client&amp;Server] Fix undefined behavior calling tolower with signed char [<strong>Robyt3</strong>]</li>
+    <li>[Client&amp;Server] Handle realpath failure and fix leak in Haiku storage handling [<strong>Robyt3</strong>]</li>
+    <li>[Server] Support TLS websockets &amp; hot-reloading certificates</li>
+    <li>[Server] Remove respawn timeout for unpractice [<strong>Pioooooo</strong>]</li>
+    <li>[Server] Reset switches on /unpractice</li>
+    <li>[Server] Reset /spec after dying out of practice</li>
+    <li>[Server] Disable /team0mode while a team saves/loads</li>
+    <li>[Server] Allow 1 extra client to join when an ip has a timed out slot</li>
+    <li>[Server] Force vote "no" if actively moderating player votes "no" [<strong>Robyt3</strong>]</li>
+    <li>[Server] Tell antibot module which client ran the rcon command [<strong>ChillerDragon</strong>]</li>
+    <li>[Server] Show mod_alert rcon notice for versions missing dummy handling [<strong>Robyt3</strong>]</li>
+    <li>[Server] Escape directories in votes added by add_map_votes command [<strong>Robyt3</strong>]</li>
+    <li>[Server] Improve validation when loading savegames [<strong>Robyt3</strong>]</li>
+    <li>[Server] Avoid duplicate linear search for predicted client input in server [<strong>Robyt3</strong>]</li>
+    <li>[Server] Fix crash when saving</li>
+    <li>[Server] Fix crash when spectating tee dies in locked practice team</li>
+    <li>[Server] Fix undefined behavior in server</li>
+    <li>[Server] Avoid undefined behavior due to unreasonable rank query offsets [<strong>Robyt3</strong>]</li>
+    <li>[Server] Fix vote kick not muting players of other teams by default [<strong>ssoft-hub</strong>]</li>
+    <li>[Server] Fix kick/spectate vote being overridden by delayed /map query [<strong>Robyt3</strong>]</li>
+    <li>[Server] Fix spectator vote not aborted when target player disconnects [<strong>Robyt3</strong>]</li>
+    <li>[Server] Fix hot_reload dropping another team's state on leave [<strong>ssoft-hub</strong>]</li>
+    <li>[Server] Fix team save notice when holding hook only sent to first player [<strong>Robyt3</strong>]</li>
+    <li>[Server] Fix uninitialized checkpoint broadcast tick/time in save games [<strong>Robyt3</strong>]</li>
+    <li>[Server] Fix stale switch end tick after loading save with untimed switch [<strong>Robyt3</strong>]</li>
+    <li>[Server] Fix server capabilities and rcon type not sent to rejoining clients [<strong>Robyt3</strong>]</li>
+    <li>[Server] Fix DNSBL state not updated when using timeout protection [<strong>Robyt3</strong>]</li>
+    <li>[Server] Fix name_unban logging the wrong name [<strong>xeemoff</strong>]</li>
+    <li>[Server] Fix SO_REUSEADDR option not being set for IPv6 TCP sockets [<strong>Robyt3</strong>]</li>
+  </ul>
+  and a lot of smaller fixes, see the <a href="https://github.com/ddnet/ddnet/compare/20.2.1...20.3">full list of git changes</a>
+</div>
+<br/>
+<hr/>
+<h3 id="nightly-builds"><a href="#nightly-builds">Nightly Builds</a></h3>
+<p>Nightly builds are updated every night based on the latest changes in the <a href="https://github.com/ddnet/ddnet">GitHub repository</a>.
+Nightly builds are intended for testing and early access to features and bug fixes, but they might contain new bugs as well.
+If you encounter bugs, please report them by opening an issue on <a href="https://github.com/ddnet/ddnet/issues">GitHub</a> or in the #bugs channel on our <a href="https://ddnet.org/discord">Discord server</a>.</p>
+<ul>
+  <li><a href="DDNet-nightly-win64.zip">Windows&nbsp;64bit</a></li>
+  <li><a href="DDNet-nightly-win-arm64.zip">Windows&nbsp;ARM</a></li>
+  <li><a href="DDNet-nightly-win32.zip">Windows&nbsp;32bit</a></li>
+  <li><a href="DDNet-nightly-linux_x86.tar.xz">Linux&nbsp;x86</a></li>
+  <li><a href="DDNet-nightly-linux_x86_64.tar.xz">Linux&nbsp;x86-64</a></li>
+  <li><a href="DDNet-nightly-macos.dmg">macOS</a></li>
+  <li><a href="DDNet-nightly.apk">Android</a></li>
+  <li><a href="DDNet-nightly-emscripten.tar.xz">Emscripten (WASM)</a> — <a href="https://client.ddnet.org/nightly/">Launch web version</a></li>
+  <li><a href="DDNet-nightly.tar.xz">Source</a></li>
+  <li><a href="DDNet-nightly.log">Build log</a></li>
+</ul>
+<hr/>
+<h3 id="other-downloads"><a href="#other-downloads">Other Downloads</a></h3>
+<ul>
+  <li><a href="https://store.steampowered.com/app/412220/DDraceNetwork/">Steam package</a></li>
+  <li><a href="https://flathub.org/apps/tw.ddnet.ddnet">Flatpak package</a></li>
+  <li><a href="https://packages.debian.org/search?keywords=ddnet">Debian packages</a></li>
+  <li><a href="https://packages.ubuntu.com/search?keywords=ddnet&searchon=names&section=all">Ubuntu packages</a></li>
+  <li><a href="https://aur.archlinux.org/packages/?O=0&SeB=nd&K=ddnet&outdated=&SB=n&SO=a&PP=50&do_Search=Go">ArchLinux AUR packages</a>, <a href="https://wiki.archlinux.org/title/DDNet">ArchWiki</a></li>
+  <li>Hashes for download verification: <a href="sha256sums.txt">SHA256</a></li>
+  <li>Git repositories: <a href="https://github.com/ddnet/ddnet">DDNet Client &amp; Server</a>, <a href="https://github.com/ddnet/ddnet-maps">Maps</a> (including configs, <a href="https://github.com/ddnet/ddnet-maps/archive/master.zip">download all maps</a>), <a href="https://github.com/ddnet/ddnet-scripts">Scripts</a>, <a href="https://github.com/ddnet/ddnet-libs">Libs</a></li>
+  <li>Raw list of all DDNet ranks, team ranks and maps: <a href="/stats/ddnet-stats.zip">CSV</a>, <a href="/stats/ddnet-sql.zip">SQL</a></li>
+  <li>Map download server: <a href="https://maps.ddnet.org/">List of all maps</a>, <a href="https://maps.ddnet.org/compilations/">Map compilations</a></li>
+  <li><a href="http://www.foveon.de/sonstiges/opusdrop/index.htm">OpusDrop</a> (Convert sound files to Opus for DDNet maps)</li>
+</ul>
+</div>
+<div class="block">
+<h2 id="old-downloads">Old Versions</h2>
 <h3 id="20.2"><a href="#20.2">DDNet 20.2.1</a></h3>
 <div class="dlfiles">
   2026-10-27<br/><br/>
@@ -56,40 +194,6 @@ title: Downloads - DDraceNetwork
   and a lot of smaller fixes, see the <a href="https://github.com/ddnet/ddnet/compare/20.1.1...20.2.1">full list of git changes</a>
 </div>
 <br/>
-<hr/>
-<h3 id="nightly-builds"><a href="#nightly-builds">Nightly Builds</a></h3>
-<p>Nightly builds are updated every night based on the latest changes in the <a href="https://github.com/ddnet/ddnet">GitHub repository</a>.
-Nightly builds are intended for testing and early access to features and bug fixes, but they might contain new bugs as well.
-If you encounter bugs, please report them by opening an issue on <a href="https://github.com/ddnet/ddnet/issues">GitHub</a> or in the #bugs channel on our <a href="https://ddnet.org/discord">Discord server</a>.</p>
-<ul>
-  <li><a href="DDNet-nightly-win64.zip">Windows&nbsp;64bit</a></li>
-  <li><a href="DDNet-nightly-win-arm64.zip">Windows&nbsp;ARM</a></li>
-  <li><a href="DDNet-nightly-win32.zip">Windows&nbsp;32bit</a></li>
-  <li><a href="DDNet-nightly-linux_x86.tar.xz">Linux&nbsp;x86</a></li>
-  <li><a href="DDNet-nightly-linux_x86_64.tar.xz">Linux&nbsp;x86-64</a></li>
-  <li><a href="DDNet-nightly-macos.dmg">macOS</a></li>
-  <li><a href="DDNet-nightly.apk">Android</a></li>
-  <li><a href="DDNet-nightly-emscripten.tar.xz">Emscripten (WASM)</a> — <a href="https://client.ddnet.org/nightly/">Launch web version</a></li>
-  <li><a href="DDNet-nightly.tar.xz">Source</a></li>
-  <li><a href="DDNet-nightly.log">Build log</a></li>
-</ul>
-<hr/>
-<h3 id="other-downloads"><a href="#other-downloads">Other Downloads</a></h3>
-<ul>
-  <li><a href="https://store.steampowered.com/app/412220/DDraceNetwork/">Steam package</a></li>
-  <li><a href="https://flathub.org/apps/tw.ddnet.ddnet">Flatpak package</a></li>
-  <li><a href="https://packages.debian.org/search?keywords=ddnet">Debian packages</a></li>
-  <li><a href="https://packages.ubuntu.com/search?keywords=ddnet&searchon=names&section=all">Ubuntu packages</a></li>
-  <li><a href="https://aur.archlinux.org/packages/?O=0&SeB=nd&K=ddnet&outdated=&SB=n&SO=a&PP=50&do_Search=Go">ArchLinux AUR packages</a>, <a href="https://wiki.archlinux.org/title/DDNet">ArchWiki</a></li>
-  <li>Hashes for download verification: <a href="sha256sums.txt">SHA256</a></li>
-  <li>Git repositories: <a href="https://github.com/ddnet/ddnet">DDNet Client &amp; Server</a>, <a href="https://github.com/ddnet/ddnet-maps">Maps</a> (including configs, <a href="https://github.com/ddnet/ddnet-maps/archive/master.zip">download all maps</a>), <a href="https://github.com/ddnet/ddnet-scripts">Scripts</a>, <a href="https://github.com/ddnet/ddnet-libs">Libs</a></li>
-  <li>Raw list of all DDNet ranks, team ranks and maps: <a href="/stats/ddnet-stats.zip">CSV</a>, <a href="/stats/ddnet-sql.zip">SQL</a></li>
-  <li>Map download server: <a href="https://maps.ddnet.org/">List of all maps</a>, <a href="https://maps.ddnet.org/compilations/">Map compilations</a></li>
-  <li><a href="http://www.foveon.de/sonstiges/opusdrop/index.htm">OpusDrop</a> (Convert sound files to Opus for DDNet maps)</li>
-</ul>
-</div>
-<div class="block">
-<h2 id="old-downloads">Old Versions</h2>
 <h3 id="20.1"><a href="#20.1">DDNet 20.1.1</a></h3>
 <div class="dlfiles">
   2026-09-30<br/><br/>

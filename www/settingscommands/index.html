@@ -271,6 +271,8 @@ menu: |
   <tr><td><a id="server-sv_vote_veto_time" href="#server-sv_vote_veto_time">sv_vote_veto_time</a></td><td>Minutes of time on a server until a player can veto map change votes (0 = disabled)</td><td>20</td><td>0</td><td>1000</td></tr>
   <tr><td><a id="server-sv_vote_yes_percentage" href="#server-sv_vote_yes_percentage">sv_vote_yes_percentage</a></td><td>More than this percentage of players need to agree for a vote to succeed</td><td>50</td><td>1</td><td>99</td></tr>
   <tr><td><a id="server-sv_warmup" href="#server-sv_warmup">sv_warmup</a></td><td>Number of seconds to do warmup before round starts</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td><a id="server-sv_websocket_cert" href="#server-sv_websocket_cert">sv_websocket_cert</a></td><td>Path to the TLS certificate chain used for websocket connections, enables wss instead of ws (requires sv_websocket_key). Prefer an ECDSA certificate, its handshake is much cheaper than RSA</td><td>&quot;&quot;</td><td></td><td></td></tr>
+  <tr><td><a id="server-sv_websocket_key" href="#server-sv_websocket_key">sv_websocket_key</a></td><td>Path to the TLS private key used for websocket connections (requires sv_websocket_cert)</td><td>&quot;&quot;</td><td></td><td></td></tr>
   <tr><td><a id="server-sv_welcome" href="#server-sv_welcome">sv_welcome</a></td><td>Message that will be displayed to players who join the server</td><td>&quot;&quot;</td><td></td><td></td></tr>
 </table></div>
 </div>
@@ -360,6 +362,7 @@ menu: |
   <tr><td><a id="server-reload_announcement" href="#server-reload_announcement">reload_announcement</a></td><td></td><td>Reload the announcements</td></tr>
   <tr><td><a id="server-reload_censorlist" href="#server-reload_censorlist">reload_censorlist</a></td><td></td><td>Reload the censorlist</td></tr>
   <tr><td><a id="server-reload_maplist" href="#server-reload_maplist">reload_maplist</a></td><td></td><td>Reload the maplist</td></tr>
+  <tr><td><a id="server-reload_websocket_cert" href="#server-reload_websocket_cert">reload_websocket_cert</a></td><td></td><td>Reload the TLS certificate used for websocket connections</td></tr>
   <tr><td><a id="server-remove_vote" href="#server-remove_vote">remove_vote</a></td><td>r[name]</td><td>remove a voting option</td></tr>
   <tr><td><a id="server-removeweapon" href="#server-removeweapon">removeweapon</a></td><td>i[weapon-id]</td><td>removes weapon with id i from you (all = -1, hammer = 0, gun = 1, shotgun = 2, grenade = 3, laser = 4, ninja = 5)</td></tr>
   <tr><td><a id="server-reset" href="#server-reset">reset</a></td><td>s[config]</td><td>Reset a config to its default value</td></tr>
@@ -382,6 +385,9 @@ menu: |
   <tr><td><a id="server-super" href="#server-super">super</a></td><td></td><td>Makes you super</td></tr>
   <tr><td><a id="server-switch_open" href="#server-switch_open">switch_open</a></td><td>i[switch]</td><td>Whether a switch is deactivated by default (otherwise activated)</td></tr>
   <tr><td><a id="server-tele" href="#server-tele">tele</a></td><td>?v[id] ?v[id]</td><td>Teleports player i (or you) to player i (or you to where you look at)</td></tr>
+  <tr><td><a id="server-telegrenade" href="#server-telegrenade">telegrenade</a></td><td></td><td>Toggles tele grenade</td></tr>
+  <tr><td><a id="server-telegun" href="#server-telegun">telegun</a></td><td></td><td>Toggles tele gun</td></tr>
+  <tr><td><a id="server-telelaser" href="#server-telelaser">telelaser</a></td><td></td><td>Toggles tele laser</td></tr>
   <tr><td><a id="server-toggle" href="#server-toggle">toggle</a></td><td>s[config] s[value 1] s[value 2]</td><td>Toggle config value</td></tr>
   <tr><td><a id="server-toggle_tune" href="#server-toggle_tune">toggle_tune</a></td><td>s[tuning] f[value 1] f[value 2]</td><td>Toggle tune variable</td></tr>
   <tr><td><a id="server-totele" href="#server-totele">totele</a></td><td>i[number]</td><td>Teleports you to teleporter i</td></tr>
