@@ -1,0 +1,6 @@
+# Skin Studio artwork
+
+The weapon sheet and map views come from the [DDNet client data](https://github.com/ddnet/ddnet/tree/78cb48f82/data), based on Teeworlds by Magnus Auvinen and contributors, DDRace by Shereef Marzouk and DDNet by Dennis Felsing and contributors. See the [DDNet license](https://github.com/ddnet/ddnet/blob/78cb48f82/license.txt) and [map notices](https://github.com/ddnet/ddnet/blob/78cb48f82/data/maps/license.txt). The included artwork is distributed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+- `game.png` is the unchanged game sprite sheet.
+- `dm1.png` and `ctf1.png` are rendered views of DM1 and CTF1. The source maps are unchanged. The scenes were cropped by the choice of camera and rendered with twgpu-map-photography.
