@@ -1,0 +1,8 @@
+---
+layout: post
+title: "Redesigned Skin Database
+permalink: /news/skin-db/
+tag: current
+---
+
+Check out the [Skin Database](/skins/), which murpi has just redesigned!
