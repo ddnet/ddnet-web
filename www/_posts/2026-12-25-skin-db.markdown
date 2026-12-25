@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Redesigned Skin Database
+title: "Redesigned Skin Database"
 permalink: /news/skin-db/
 tag: current
 ---
