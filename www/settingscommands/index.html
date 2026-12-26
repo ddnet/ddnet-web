@@ -8,6 +8,7 @@ menu: |
     <li><a href="#econ-settings">Econ Settings</a></li>
     <li><a href="#server-commands">Server Commands</a></li>
     <li><a href="#chat-commands">Chat Commands</a></li>
+    <li><a href="#practice-commands">Practice Commands</a></li>
     <li><a href="#client-settings">Client Settings</a></li>
     <li><a href="#client-commands">Client Commands</a></li>
     <li><a href="#tunings">Tunings</a></li>
@@ -22,6 +23,7 @@ menu: |
   <li><a href="#econ-settings">Econ Settings</a></li>
   <li><a href="#server-commands">Server Commands</a></li>
   <li><a href="#chat-commands">Chat Commands</a></li>
+  <li><a href="#practice-commands">Practice Commands</a></li>
   <li><a href="#client-settings">Client Settings</a></li>
   <li><a href="#client-commands">Client Commands</a></li>
   <li><a href="#tunings">Tunings</a></li>
@@ -452,7 +454,7 @@ menu: |
   <tr><td><a id="chat-invite" href="#chat-invite">invite</a></td><td>r[player name]</td><td>Invite a person to a locked team</td></tr>
   <tr><td><a id="chat-join" href="#chat-join">join</a></td><td>r[player name]</td><td>Join the team of the specified player</td></tr>
   <tr><td><a id="chat-kill" href="#chat-kill">kill</a></td><td></td><td>Kill yourself when kill-protected during a long game (use f1, kill for regular kill)</td></tr>
-  <tr><td><a id="chat-lasttp" href="#chat-lasttp">lasttp</a></td><td></td><td>Teleport yourself to the last location you teleported to</td></tr>
+  <tr><td><a id="chat-list" href="#chat-list">list</a></td><td>?s[filter]</td><td>List connected players with optional case-insensitive substring matching filter</td></tr>
   <tr><td><a id="chat-load" href="#chat-load">load</a></td><td>?r[code]</td><td>Load with code r. /load to check your existing saves</td></tr>
   <tr><td><a id="chat-lock" href="#chat-lock">lock</a></td><td>?i[&#x27;0&#x27;|&#x27;1&#x27;]</td><td>Toggle team lock so no one else can join and so the team restarts when a player dies. /lock 0 to unlock, /lock 1 to lock</td></tr>
   <tr><td><a id="chat-map" href="#chat-map">map</a></td><td>?r[map]</td><td>Vote a map by name</td></tr>
@@ -463,11 +465,8 @@ menu: |
   <tr><td><a id="chat-points" href="#chat-points">points</a></td><td>?r[player name]</td><td>Shows the global points of a player beginning with name r (your rank by default)</td></tr>
   <tr><td><a id="chat-practice" href="#chat-practice">practice</a></td><td>?i[&#x27;0&#x27;|&#x27;1&#x27;]</td><td>Enable cheats for your current team&#x27;s run, but you can&#x27;t earn a rank</td></tr>
   <tr><td><a id="chat-practicecmdlist" href="#chat-practicecmdlist">practicecmdlist</a></td><td></td><td>List all commands that are available in practice mode</td></tr>
-  <tr><td><a id="chat-r" href="#chat-r">r</a></td><td></td><td>Teleport yourself out of freeze if auto rescue mode is enabled, otherwise it will set position for rescuing if grounded and teleport you out of freeze if not (use sv_rescue 1 to enable this feature)</td></tr>
   <tr><td><a id="chat-rank" href="#chat-rank">rank</a></td><td>?r[player name]</td><td>Shows the rank of player with name r (your rank by default)</td></tr>
   <tr><td><a id="chat-rankteam" href="#chat-rankteam">rankteam</a></td><td>?r[player name]</td><td>Shows the team rank of player with name r (your team rank by default)</td></tr>
-  <tr><td><a id="chat-rescue" href="#chat-rescue">rescue</a></td><td></td><td>Teleport yourself out of freeze if auto rescue mode is enabled, otherwise it will set position for rescuing if grounded and teleport you out of freeze if not (use sv_rescue 1 to enable this feature)</td></tr>
-  <tr><td><a id="chat-rescuemode" href="#chat-rescuemode">rescuemode</a></td><td>?r[&#x27;auto&#x27;|&#x27;manual&#x27;]</td><td>Sets one of the two rescue modes (auto or manual). Prints current mode if no arguments provided</td></tr>
   <tr><td><a id="chat-rules" href="#chat-rules">rules</a></td><td></td><td>Shows the server rules</td></tr>
   <tr><td><a id="chat-save" href="#chat-save">save</a></td><td>?r[code]</td><td>Save team with code r.</td></tr>
   <tr><td><a id="chat-saytime" href="#chat-saytime">saytime</a></td><td>?r[player name]</td><td>Privately messages someone&#x27;s current time in this current running race (your time by default)</td></tr>
@@ -479,13 +478,10 @@ menu: |
   <tr><td><a id="chat-specteam" href="#chat-specteam">specteam</a></td><td>?i[&#x27;0&#x27;|&#x27;1&#x27;]</td><td>Whether to show players from other teams when spectating (on by default), optional i = 0 for off else for on</td></tr>
   <tr><td><a id="chat-specvoted" href="#chat-specvoted">specvoted</a></td><td></td><td>Toggles spec on the currently voted player</td></tr>
   <tr><td><a id="chat-swap" href="#chat-swap">swap</a></td><td>?r[player name]</td><td>Request to swap your tee with another team member</td></tr>
-  <tr><td><a id="chat-tc" href="#chat-tc">tc</a></td><td>?r[player name]</td><td>Teleport yourself to player or to where you are spectating/or looking if no player name is given</td></tr>
   <tr><td><a id="chat-team" href="#chat-team">team</a></td><td>?i[id]</td><td>Lets you join team i (shows your team if left blank)</td></tr>
   <tr><td><a id="chat-team0mode" href="#chat-team0mode">team0mode</a></td><td>?i[&#x27;0&#x27;|&#x27;1&#x27;]</td><td>Toggle team between team 0 and team mode. This mode will make your team behave like team 0.</td></tr>
   <tr><td><a id="chat-teamrank" href="#chat-teamrank">teamrank</a></td><td>?r[player name]</td><td>Shows the team rank of player with name r (your team rank by default)</td></tr>
   <tr><td><a id="chat-teamtop5" href="#chat-teamtop5">teamtop5</a></td><td>?s[player name] ?i[rank to start with]</td><td>Shows five team ranks of the ladder or of a player beginning with rank i (1 by default, -1 for worst)</td></tr>
-  <tr><td><a id="chat-telecursor" href="#chat-telecursor">telecursor</a></td><td>?r[player name]</td><td>Teleport yourself to player or to where you are spectating/or looking if no player name is given</td></tr>
-  <tr><td><a id="chat-teleport" href="#chat-teleport">teleport</a></td><td>?r[player name]</td><td>Depending on the number of supplied arguments, teleport yourself to; (0.) where you are spectating or aiming; (1.) the specified player name</td></tr>
   <tr><td><a id="chat-time" href="#chat-time">time</a></td><td></td><td>Privately shows you your current time in this current running race in the broadcast message</td></tr>
   <tr><td><a id="chat-timecp" href="#chat-timecp">timecp</a></td><td>?r[player name]</td><td>Set your checkpoints based on another player</td></tr>
   <tr><td><a id="chat-timeout" href="#chat-timeout">timeout</a></td><td>?s[code]</td><td>Set timeout protection code s</td></tr>
@@ -495,13 +491,64 @@ menu: |
   <tr><td><a id="chat-top5" href="#chat-top5">top5</a></td><td>?i[rank to start with]</td><td>Shows the top ranks of the global and regional ladder beginning with rank i (1 by default, -1 for worst)</td></tr>
   <tr><td><a id="chat-top5points" href="#chat-top5points">top5points</a></td><td>?i[number]</td><td>Shows five points of the global point ladder beginning with rank i (1 by default)</td></tr>
   <tr><td><a id="chat-top5team" href="#chat-top5team">top5team</a></td><td>?s[player name] ?i[rank to start with]</td><td>Shows five team ranks of the ladder or of a player beginning with rank i (1 by default, -1 for worst)</td></tr>
-  <tr><td><a id="chat-tp" href="#chat-tp">tp</a></td><td>?r[player name]</td><td>Depending on the number of supplied arguments, teleport yourself to; (0.) where you are spectating or aiming; (1.) the specified player name</td></tr>
-  <tr><td><a id="chat-tpxy" href="#chat-tpxy">tpxy</a></td><td>s[x] s[y]</td><td>Teleport yourself to the specified coordinates. A tilde (~) can be used to denote your current position, e.g. &#x27;/tpxy ~1 ~&#x27; to teleport one tile to the right</td></tr>
   <tr><td><a id="chat-unlock" href="#chat-unlock">unlock</a></td><td></td><td>Unlock a team</td></tr>
-  <tr><td><a id="chat-unpractice" href="#chat-unpractice">unpractice</a></td><td></td><td>Kills team and disables practice mode</td></tr>
   <tr><td><a id="chat-w" href="#chat-w">w</a></td><td>s[player name] r[message]</td><td>Whisper something to someone (private message)</td></tr>
   <tr><td><a id="chat-whisper" href="#chat-whisper">whisper</a></td><td>s[player name] r[message]</td><td>Whisper something to someone (private message)</td></tr>
   <tr><td><a id="chat-whispers" href="#chat-whispers">whispers</a></td><td>?i[&#x27;0&#x27;|&#x27;1&#x27;]</td><td>Toggle receiving whispers</td></tr>
+</table></div>
+</div>
+<div class="block">
+<h2 id="practice-commands"><a href="#practice-commands">Practice Commands</a></h2>
+<div style="overflow-x: auto;"><table class="settingscommands">
+  <tr><th>Command</th><th>Arguments</th><th>Description</th></tr>
+  <tr><td><a id="practice-addweapon" href="#practice-addweapon">addweapon</a></td><td>i[weapon-id]</td><td>Gives weapon with id i to you (all = -1, hammer = 0, gun = 1, shotgun = 2, grenade = 3, laser = 4, ninja = 5)</td></tr>
+  <tr><td><a id="practice-back" href="#practice-back">back</a></td><td></td><td>Teleport yourself to the last auto rescue position before you died (use sv_rescue 1 to enable this feature)</td></tr>
+  <tr><td><a id="practice-collision" href="#practice-collision">collision</a></td><td></td><td>Toggles collision</td></tr>
+  <tr><td><a id="practice-deep" href="#practice-deep">deep</a></td><td></td><td>Puts you into deep freeze</td></tr>
+  <tr><td><a id="practice-endless" href="#practice-endless">endless</a></td><td></td><td>Gives you endless hook</td></tr>
+  <tr><td><a id="practice-grenade" href="#practice-grenade">grenade</a></td><td></td><td>Gives a grenade launcher to you</td></tr>
+  <tr><td><a id="practice-hitothers" href="#practice-hitothers">hitothers</a></td><td>?s[&#x27;all&#x27;|&#x27;hammer&#x27;|&#x27;shotgun&#x27;|&#x27;grenade&#x27;|&#x27;laser&#x27;]</td><td>Toggles hit others</td></tr>
+  <tr><td><a id="practice-hookcollision" href="#practice-hookcollision">hookcollision</a></td><td></td><td>Toggles hook collision</td></tr>
+  <tr><td><a id="practice-infjump" href="#practice-infjump">infjump</a></td><td></td><td>Gives you infinite jump</td></tr>
+  <tr><td><a id="practice-invincible" href="#practice-invincible">invincible</a></td><td>?i[&#x27;0&#x27;|&#x27;1&#x27;]</td><td>Toggles invincible mode</td></tr>
+  <tr><td><a id="practice-jetpack" href="#practice-jetpack">jetpack</a></td><td></td><td>Gives jetpack to you</td></tr>
+  <tr><td><a id="practice-laser" href="#practice-laser">laser</a></td><td></td><td>Gives a laser to you</td></tr>
+  <tr><td><a id="practice-lasttp" href="#practice-lasttp">lasttp</a></td><td></td><td>Teleport yourself to the last location you teleported to</td></tr>
+  <tr><td><a id="practice-livefreeze" href="#practice-livefreeze">livefreeze</a></td><td></td><td>Makes you live frozen</td></tr>
+  <tr><td><a id="practice-ninja" href="#practice-ninja">ninja</a></td><td></td><td>Makes you a ninja</td></tr>
+  <tr><td><a id="practice-r" href="#practice-r">r</a></td><td></td><td>Teleport yourself out of freeze if auto rescue mode is enabled, otherwise it will set position for rescuing if grounded and teleport you out of freeze if not (use sv_rescue 1 to enable this feature)</td></tr>
+  <tr><td><a id="practice-removeweapon" href="#practice-removeweapon">removeweapon</a></td><td>i[weapon-id]</td><td>removes weapon with id i from you (all = -1, hammer = 0, gun = 1, shotgun = 2, grenade = 3, laser = 4, ninja = 5)</td></tr>
+  <tr><td><a id="practice-rescue" href="#practice-rescue">rescue</a></td><td></td><td>Teleport yourself out of freeze if auto rescue mode is enabled, otherwise it will set position for rescuing if grounded and teleport you out of freeze if not (use sv_rescue 1 to enable this feature)</td></tr>
+  <tr><td><a id="practice-rescuemode" href="#practice-rescuemode">rescuemode</a></td><td>?r[&#x27;auto&#x27;|&#x27;manual&#x27;]</td><td>Sets one of the two rescue modes (auto or manual). Prints current mode if no arguments provided</td></tr>
+  <tr><td><a id="practice-rifle" href="#practice-rifle">rifle</a></td><td></td><td>Gives a laser to you</td></tr>
+  <tr><td><a id="practice-setjumps" href="#practice-setjumps">setjumps</a></td><td>i[jumps]</td><td>Gives you as many jumps as you specify</td></tr>
+  <tr><td><a id="practice-setswitch" href="#practice-setswitch">setswitch</a></td><td>i[switch] ?i[&#x27;0&#x27;|&#x27;1&#x27;] ?i[seconds]</td><td>Toggle or set the switch on or off for the specified time (or indefinitely by default)</td></tr>
+  <tr><td><a id="practice-shotgun" href="#practice-shotgun">shotgun</a></td><td></td><td>Gives a shotgun to you</td></tr>
+  <tr><td><a id="practice-solo" href="#practice-solo">solo</a></td><td></td><td>Puts you into solo part</td></tr>
+  <tr><td><a id="practice-tc" href="#practice-tc">tc</a></td><td>?r[player name]</td><td>Teleport yourself to player or to where you are spectating/or looking if no player name is given</td></tr>
+  <tr><td><a id="practice-telecursor" href="#practice-telecursor">telecursor</a></td><td>?r[player name]</td><td>Teleport yourself to player or to where you are spectating/or looking if no player name is given</td></tr>
+  <tr><td><a id="practice-telegrenade" href="#practice-telegrenade">telegrenade</a></td><td></td><td>Toggles tele grenade</td></tr>
+  <tr><td><a id="practice-telegun" href="#practice-telegun">telegun</a></td><td></td><td>Toggles tele gun</td></tr>
+  <tr><td><a id="practice-telelaser" href="#practice-telelaser">telelaser</a></td><td></td><td>Toggles tele laser</td></tr>
+  <tr><td><a id="practice-teleport" href="#practice-teleport">teleport</a></td><td>?r[player name]</td><td>Depending on the number of supplied arguments, teleport yourself to; (0.) where you are spectating or aiming; (1.) the specified player name</td></tr>
+  <tr><td><a id="practice-totele" href="#practice-totele">totele</a></td><td>i[number]</td><td>Teleports you to teleporter i</td></tr>
+  <tr><td><a id="practice-totelecp" href="#practice-totelecp">totelecp</a></td><td>i[number]</td><td>Teleports you to checkpoint teleporter i</td></tr>
+  <tr><td><a id="practice-tp" href="#practice-tp">tp</a></td><td>?r[player name]</td><td>Depending on the number of supplied arguments, teleport yourself to; (0.) where you are spectating or aiming; (1.) the specified player name</td></tr>
+  <tr><td><a id="practice-tpxy" href="#practice-tpxy">tpxy</a></td><td>s[x] s[y]</td><td>Teleport yourself to the specified coordinates. A tilde (~) can be used to denote your current position, e.g. &#x27;/tpxy ~1 ~&#x27; to teleport one tile to the right</td></tr>
+  <tr><td><a id="practice-undeep" href="#practice-undeep">undeep</a></td><td></td><td>Puts you out of deep freeze</td></tr>
+  <tr><td><a id="practice-unendless" href="#practice-unendless">unendless</a></td><td></td><td>Removes endless hook from you</td></tr>
+  <tr><td><a id="practice-ungrenade" href="#practice-ungrenade">ungrenade</a></td><td></td><td>Removes the grenade launcher from you</td></tr>
+  <tr><td><a id="practice-uninfjump" href="#practice-uninfjump">uninfjump</a></td><td></td><td>Removes infinite jump from you</td></tr>
+  <tr><td><a id="practice-unjetpack" href="#practice-unjetpack">unjetpack</a></td><td></td><td>Removes the jetpack from you</td></tr>
+  <tr><td><a id="practice-unlaser" href="#practice-unlaser">unlaser</a></td><td></td><td>Removes the laser from you</td></tr>
+  <tr><td><a id="practice-unlivefreeze" href="#practice-unlivefreeze">unlivefreeze</a></td><td></td><td>Puts you out of live freeze</td></tr>
+  <tr><td><a id="practice-unninja" href="#practice-unninja">unninja</a></td><td></td><td>Removes ninja from you</td></tr>
+  <tr><td><a id="practice-unpractice" href="#practice-unpractice">unpractice</a></td><td></td><td>Kills team and disables practice mode</td></tr>
+  <tr><td><a id="practice-unrifle" href="#practice-unrifle">unrifle</a></td><td></td><td>Removes the laser from you</td></tr>
+  <tr><td><a id="practice-unshotgun" href="#practice-unshotgun">unshotgun</a></td><td></td><td>Removes the shotgun from you</td></tr>
+  <tr><td><a id="practice-unsolo" href="#practice-unsolo">unsolo</a></td><td></td><td>Puts you out of solo part</td></tr>
+  <tr><td><a id="practice-unweapons" href="#practice-unweapons">unweapons</a></td><td></td><td>Removes all weapons from you</td></tr>
+  <tr><td><a id="practice-weapons" href="#practice-weapons">weapons</a></td><td></td><td>Gives all weapons to you</td></tr>
 </table></div>
 </div>
 <div class="block">
