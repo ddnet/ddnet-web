@@ -913,6 +913,10 @@ body:not(#phpbb) .time {
     width: 70%;
   }
 
+  .download-row .startvideo-caption {
+    margin-right: 30%;
+  }
+
   .startimages {
     float: right;
     width: 28%;
@@ -1170,10 +1174,28 @@ body#phpbb .attachbox dl.thumbnail a::after {
   justify-content: space-around;
 }
 
-.startvideo-caption {
-  margin: 0.3em 0 0 0;
+.download-row {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: baseline;
+  gap: 1em;
+  clear: both;
+  padding: 0.75em 0 1em 0;
+  text-align: left;
+}
+
+.download-row > div {
+  display: flex;
+}
+
+.download-row p {
+  align-self: baseline;
+  margin: 0;
+}
+
+.download-row .startvideo-caption {
+  margin-left: auto;
   font-size: 90%;
-  text-align: right;
 }
 
 .videogrid {
