@@ -35,9 +35,19 @@ var data = {
 var infraNum = 4; // ddnet ... certs
 var donated = 0;
 var yearStr = "2027";
-var costOld = 1540 + /*2018:*/ 917 + /*2019:*/ 1327 + /*2020:*/ 1118 + /*2021:*/ 2612 + /*2022:*/ 3253 + /*2023:*/ 3308 + /*2024:*/ 4973 + /*2025:*/ 4803 + /*2026:*/ 3810;
-var donatedOld = 18187 + /*2025:*/ 4803 + /*2026:*/ 2857;
-var yearStrOld = "2013-26";
+
+// The only donation total available before 2025 covers the whole period.
+var pastFunding = [
+  {period: "2026", paid: 2857, cost: 3810},
+  {period: "2025", paid: 4803, cost: 4803},
+  {period: "2013–2024", paid: 18187, cost: 1540 + /*2018:*/ 917 + /*2019:*/ 1327 + /*2020:*/ 1118 + /*2021:*/ 2612 + /*2022:*/ 3253 + /*2023:*/ 3308 + /*2024:*/ 4973}
+];
+var costOld = 0;
+var donatedOld = 0;
+pastFunding.forEach(function(period) {
+  costOld += period.cost;
+  donatedOld += period.paid;
+});
 
 var num = 0
 var sumCost = 0;
@@ -108,7 +118,10 @@ orderedRegionNets = Object.keys(regionNets).sort(function(left, right) {
   return regionNets[right] - regionNets[left];
 });
 
+// Surplus is credited to the total only. There is no per-year allocation.
+var carry = 0;
 if (totalPaid > sumCost) {
+  carry = Math.min(totalPaid - sumCost, Math.max(0, costOld - donatedOld));
   donatedOld += totalPaid - sumCost;
   totalPaid = sumCost;
 }
@@ -133,8 +146,8 @@ function fundingMarker(bar, fraction, next) {
   }
   var marker = document.createElement("span");
   marker.className = "funding-marker";
-  marker.style.left = (100 * fraction) + "%";
   if (next) marker.classList.add("funding-next");
+  marker.style.left = (100 * fraction) + "%";
   markers.appendChild(marker);
 }
 
@@ -143,7 +156,8 @@ function euros(amount) {
 }
 
 // Use the same whole-euro boundaries for the dividers, fill and text.
-function nextMilestone(bar, amount, target) {
+function nextMilestone(bar, amount, target, detail, past) {
+  var archived = past && carry > 0;
   var steps = Math.min(maxFundingSteps, target);
   var step = Math.ceil((amount + 0.5) * steps / target);
   function boundary(i) {
@@ -154,12 +168,19 @@ function nextMilestone(bar, amount, target) {
   if (previous) bar.style.setProperty("--reached", 100 * previous / amount + "%");
 
   for (var i = 1; i < steps; i++) {
-    if (i !== step) fundingMarker(bar, boundary(i) / target);
+    if (archived || i !== step) fundingMarker(bar, boundary(i) / target);
   }
+  if (amount >= target) return "Fully funded";
+  if (archived) return euros(target - amount) + " gap before carryover";
   fundingMarker(bar, goal / target, true);
+  if (!past && steps === 12) {
+    var months = step + (step === 1 ? " month" : " months");
+    // At zero the remaining amount already gives the full first goal.
+    return euros(goal - amount) + " to reach " + months + (amount ? " (" + euros(goal) + ")" : "");
+  }
   if (amount === 0) return euros(goal) + " to the first goal";
-  var reached = previous === amount ? "✓ " + euros(amount) + " raised · " : "";
-  if (goal === target) return reached + euros(goal - amount) + (reached ? " left" : " to cover the year");
+  var reached = previous === amount ? "✓ " + euros(amount) + (target >= 3000 ? " · " : " raised · ") : "";
+  if (goal === target) return reached ? reached + euros(goal - amount) + " left" : detail;
   return reached + euros(goal - amount) + " to reach " + euros(goal);
 }
 
@@ -194,6 +215,38 @@ function fundingText(bar, summary, detail) {
   };
 }
 
+function pastFundingTotal(bar, amount, target, label) {
+  var rows = document.getElementById("funding-history");
+  var gap = target - amount;
+  var percent = Math.min(99, Math.round(100 * amount / target));
+  var summary = percent + "% funded · Even 1 € helps";
+  document.getElementById("past-funding-note").hidden = !gap;
+  if (!gap) {
+    summary = "✓ Fully funded";
+  } else if (totalPaid >= sumCost) {
+    // Count down to a round balance only when donations can reduce it.
+    var step = gap % 10 || 10;
+    summary = gap <= 10 ? euros(gap) + " to cover past costs"
+      : euros(step) + " cuts the gap to " + euros(gap - step);
+  }
+
+  var button = document.createElement("button");
+  button.className = "funding-status";
+  button.type = "button";
+  button.setAttribute("aria-controls", rows.id);
+  var amounts = label.textContent;
+  function showYears(open) {
+    rows.hidden = !open;
+    button.setAttribute("aria-expanded", open);
+    label.textContent = open || !gap ? amounts : euros(gap) + " left";
+    button.textContent = open && gap ? percent + "% funded · " + euros(gap) + " left" : summary;
+    button.setAttribute("aria-label", "Past funding by year, " + button.textContent);
+  }
+  showYears(false);
+  button.onclick = function() { showYears(rows.hidden); };
+  bar.appendChild(button);
+}
+
 function renderFunding(id, direct, target, shared) {
   var bar = document.getElementById("funding-" + id);
   if (!bar) return;
@@ -211,12 +264,6 @@ function renderFunding(id, direct, target, shared) {
     return;
   }
 
-  if (id === "old") {
-    label.remove();
-    fundingText(bar, donatedOld.toFixed() + " € / " + costOld + " € cost " + yearStrOld);
-    return;
-  }
-
   var title = bar.closest("tr").cells[0];
   var entry = data[id];
   var sponsor = isArray(entry) ? entry[2] : null;
@@ -228,60 +275,47 @@ function renderFunding(id, direct, target, shared) {
   } else {
     label.remove();
   }
-  if (done) {
+  if (id === "old") return pastFundingTotal(bar, amount, target, label);
+  if (done && entry !== undefined) {
     fundingText(bar, sponsor ? "Sponsored by " + sponsor : "Fully funded");
     return;
   }
   // Keep the share from general donations lighter than direct donations.
   if (amount > direct) fill.style.setProperty("--direct", 100 * direct / amount + "%");
 
-  var summary;
-  if (entry !== undefined) {
-    summary = nextMilestone(bar, amount, target);
-  } else {
-    // Never round an open budget up to "100% funded".
-    summary = (percent > 0 && percent < 1 ? "<1" : Math.min(99, Math.round(percent))) + "% funded";
-  }
-  var detail = euros(target - amount) + " to cover the year";
-  fundingText(bar, summary, summary === detail ? null : detail);
+  var past = bar.closest("#funding-history");
+  var detail = euros(target - amount) + (past ? " left" : " to cover the year");
+  var summary = nextMilestone(bar, amount, target, detail, past);
+  fundingText(bar, summary, done || (past && carry) || summary === detail ? null : detail);
 }
 
 renderFunding("total", totalPaid, sumCost, 0);
 if (document.querySelector(".funding-table")) {
   renderFunding("infra", infraPaid, infraCost, 0);
   renderFunding("regions", regionsPaid, regionsCost, 0);
-  renderFunding("old", donatedOld, costOld, 0);
+  var historyRows = document.getElementById("funding-history");
+  var totalRow = document.getElementById("funding-old").closest("tr");
+  if (carry) {
+    var note = historyRows.insertRow().insertCell();
+    note.colSpan = 2;
+    note.textContent = "The balances below exclude " + euros(carry) + " carried over from " + yearStr + ".";
+  }
+  pastFunding.forEach(function(period, index) {
+    var row = totalRow.cloneNode(true);
+    row.cells[0].textContent = period.period;
+    row.querySelector(".progressbar").id = "funding-past-" + index;
+    historyRows.appendChild(row);
+    renderFunding("past-" + index, period.paid, period.cost, 0);
+  });
+  renderFunding("old", Math.min(donatedOld, costOld), costOld, 0);
 
   // Distribute general regional donations in proportion to each outstanding cost.
   var unpaid = regionsCost - sumRegionsDirect;
   var share = unpaid > 0 ? (regionsPaid - sumRegionsDirect) / unpaid : 0;
-  var covered = {total: [], infra: [], regions: []};
-  function markCovered(group, cost, paid, budget) {
-    if (paid >= budget) return;
-    var edges = covered[group];
-    edges.push((edges[edges.length - 1] || 0) + cost / budget);
-  }
-
   Object.keys(cost).forEach(function(server, index) {
     var infra = index < infraNum;
     var shared = infra ? 0 : share * (cost[server] - paid[server]);
     renderFunding(server, paid[server], cost[server], shared);
-
-    // Only fully funded components with known costs contribute a divider.
-    if (!cost[server] || paid[server] + shared < cost[server]) return;
-    markCovered("total", cost[server], totalPaid, sumCost);
-    if (infra) markCovered("infra", cost[server], infraPaid, infraCost);
-    else markCovered("regions", cost[server], regionsPaid, regionsCost);
-  });
-
-  // Sample actual cost boundaries, always including the last completed component.
-  Object.keys(covered).forEach(function(group) {
-    var edges = covered[group];
-    var count = Math.min(edges.length, maxFundingSteps - 1);
-    var bar = document.getElementById("funding-" + group);
-    for (var i = 1; i <= count; i++) {
-      fundingMarker(bar, edges[Math.ceil(i * edges.length / count) - 1]);
-    }
   });
 
   // Only mask dividers behind the currently visible text, including on hover or tap.

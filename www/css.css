@@ -754,7 +754,32 @@ body:not(#phpbb) .time {
 }
 
 .funding-table td[colspan] {
+  display: block;
   margin-bottom: 0.6em;
+}
+
+#funding-history td {
+  border-left: 2px solid var(--darken);
+  padding-left: 12px;
+}
+
+#funding-history tr:last-child .funding-bar {
+  padding-bottom: 0;
+}
+
+#funding-old button::after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+#funding-old button[aria-expanded=true]::after {
+  transform: translateY(2px) rotate(225deg);
 }
 
 .funding-table .progress-label {
@@ -803,11 +828,6 @@ body:not(#phpbb) .time {
   background: var(--bg-block);
 }
 
-/* Completed costs can be only a few pixels apart in the overview. */
-:is(#funding-total, #funding-infra, #funding-regions) .funding-marker {
-  width: 1px;
-}
-
 .funding-next {
   background: var(--link);
   border-radius: 2px;
@@ -830,7 +850,7 @@ body:not(#phpbb) .time {
   line-height: 1.15;
 }
 
-.funding-done + .funding-status::before {
+.funding-done ~ .funding-status span::before {
   content: "✓";
   margin-right: 0.4em;
 }
