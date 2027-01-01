@@ -112,102 +112,186 @@ if (totalPaid > sumCost) {
   donatedOld += totalPaid - sumCost;
   totalPaid = sumCost;
 }
-function metaValue(id) {
-  switch(id) {
-    case "funding-total":
-      return 100 *   totalPaid /     sumCost;
-    case "funding-infra":
-      return 100 *   infraPaid /   infraCost;
-    case "funding-regions":
-      return 100 * regionsPaid / regionsCost;
-    default:
-      return 0;
-  }
-}
-function metaText(id) {
-  switch(id) {
-    case "funding-total":
-      return totalPaid.toFixed() + " € donated / " + sumCost + " € cost " + yearStr;
-    case "funding-infra":
-      return   infraPaid.toFixed() + " / " +   infraCost + " €";
-    case "funding-regions":
-      return regionsPaid.toFixed() + " / " + regionsCost + " €";
-    default:
-      return "FIXME";
-  }
-}
-var elements = [];
-elements = document.querySelectorAll("#funding-total, #funding-infra, #funding-regions");
-elements.forEach(function(element, index, array) {
-  var value = metaValue(element.id);
-  var done = value >= 100 ? " funding-done" : "";
-  var text = metaText(element.id);
-  element.className += " ui-progressbar ui-widget ui-widget-content ui-corner-all";
-  element.insertAdjacentHTML("beforeend", '<div class="ui-progressbar-value ui-widget-header ui-corner-left' + (value==100 ? " ui-corner-right" : "") + done + '" style="width: ' + (value).toFixed(0) + '%;"></div>');
 
-  elements = element.querySelectorAll(".progress-label");
-  elements.forEach(function(element, index, array) {
-    if (element.textContent !== undefined)
-      element.textContent = text;
-    else
-      element.innerText = text;
+function fundingFill(bar, percent, done) {
+  var fill = document.createElement("div");
+  fill.className = "ui-progressbar-value ui-widget-header ui-corner-left";
+  if (done) fill.className += " ui-corner-right funding-done";
+  fill.style.width = Math.min(100, percent) + "%";
+  bar.appendChild(fill);
+  return fill;
+}
+
+var maxFundingSteps = 12;
+
+function fundingMarker(bar, fraction, next) {
+  var markers = bar.querySelector(".funding-markers");
+  if (!markers) {
+    markers = document.createElement("span");
+    markers.className = "funding-markers";
+    bar.appendChild(markers);
+  }
+  var marker = document.createElement("span");
+  marker.className = "funding-marker";
+  marker.style.left = (100 * fraction) + "%";
+  if (next) marker.classList.add("funding-next");
+  markers.appendChild(marker);
+}
+
+function euros(amount) {
+  return amount.toLocaleString("en-US") + " €";
+}
+
+// Use the same whole-euro boundaries for the dividers, fill and text.
+function nextMilestone(bar, amount, target) {
+  var steps = Math.min(maxFundingSteps, target);
+  var step = Math.ceil((amount + 0.5) * steps / target);
+  function boundary(i) {
+    return Math.round(target * i / steps);
+  }
+  var goal = boundary(step);
+  var previous = boundary(step - 1);
+  if (previous) bar.style.setProperty("--reached", 100 * previous / amount + "%");
+
+  for (var i = 1; i < steps; i++) {
+    if (i !== step) fundingMarker(bar, boundary(i) / target);
+  }
+  fundingMarker(bar, goal / target, true);
+  if (amount === 0) return euros(goal) + " to the first goal";
+  var reached = previous === amount ? "✓ " + euros(amount) + " raised · " : "";
+  if (goal === target) return reached + euros(goal - amount) + (reached ? " left" : " to cover the year");
+  return reached + euros(goal - amount) + " to reach " + euros(goal);
+}
+
+function fundingText(bar, summary, detail) {
+  var label = document.createElement(detail ? "button" : "span");
+  label.className = "funding-status";
+  var text = label.appendChild(document.createElement("span"));
+  text.textContent = summary;
+  bar.appendChild(label);
+  if (!detail) return;
+
+  // Make the entire bar a touch target and expose both values to screen readers.
+  label.type = "button";
+  var name = bar.closest("tr").cells[0].firstChild.textContent;
+  label.setAttribute("aria-label", name + ", " + summary + ", " + detail);
+  label.onpointerenter = function(event) {
+    if (event.pointerType === "mouse") text.textContent = detail;
+  };
+  label.onpointerleave = function(event) {
+    if (event.pointerType === "mouse" && !label.matches(":focus-visible")) text.textContent = summary;
+  };
+  label.onfocus = function() {
+    if (label.matches(":focus-visible")) text.textContent = detail;
+  };
+  label.onclick = function(event) {
+    var toggle = event.pointerType === "touch" || event.detail === 0;
+    text.textContent = toggle && text.textContent === detail ? summary : detail;
+  };
+  label.onblur = function() { text.textContent = summary; };
+  label.onkeydown = function(event) {
+    if (event.key === "Escape") text.textContent = summary;
+  };
+}
+
+function renderFunding(id, direct, target, shared) {
+  var bar = document.getElementById("funding-" + id);
+  if (!bar) return;
+  var label = bar.querySelector(".progress-label");
+  // Count whole euros only, so a partially funded bar never claims completion.
+  var amount = Math.floor(direct + shared);
+  var done = amount >= target;
+  var percent = done ? 100 : 100 * amount / target;
+  bar.className += " ui-progressbar ui-widget ui-widget-content ui-corner-all";
+  var fill = fundingFill(bar, percent, done);
+
+  // The homepage has just one compact, linked total.
+  if (!bar.closest(".funding-table")) {
+    label.textContent = totalPaid.toFixed() + " € donated / " + sumCost + " € cost " + yearStr;
+    return;
+  }
+
+  if (id === "old") {
+    label.remove();
+    fundingText(bar, donatedOld.toFixed() + " € / " + costOld + " € cost " + yearStrOld);
+    return;
+  }
+
+  var title = bar.closest("tr").cells[0];
+  var entry = data[id];
+  var sponsor = isArray(entry) ? entry[2] : null;
+  if (typeof entry === "string") sponsor = entry;
+  if (target) {
+    label.textContent = amount.toLocaleString("en-US") + " / " + euros(target);
+    if (sponsor && !done) label.textContent += " · Sponsored by " + sponsor;
+    title.appendChild(label);
+  } else {
+    label.remove();
+  }
+  if (done) {
+    fundingText(bar, sponsor ? "Sponsored by " + sponsor : "Fully funded");
+    return;
+  }
+  // Keep the share from general donations lighter than direct donations.
+  if (amount > direct) fill.style.setProperty("--direct", 100 * direct / amount + "%");
+
+  var summary;
+  if (entry !== undefined) {
+    summary = nextMilestone(bar, amount, target);
+  } else {
+    // Never round an open budget up to "100% funded".
+    summary = (percent > 0 && percent < 1 ? "<1" : Math.min(99, Math.round(percent))) + "% funded";
+  }
+  var detail = euros(target - amount) + " to cover the year";
+  fundingText(bar, summary, summary === detail ? null : detail);
+}
+
+renderFunding("total", totalPaid, sumCost, 0);
+if (document.querySelector(".funding-table")) {
+  renderFunding("infra", infraPaid, infraCost, 0);
+  renderFunding("regions", regionsPaid, regionsCost, 0);
+  renderFunding("old", donatedOld, costOld, 0);
+
+  // Distribute general regional donations in proportion to each outstanding cost.
+  var unpaid = regionsCost - sumRegionsDirect;
+  var share = unpaid > 0 ? (regionsPaid - sumRegionsDirect) / unpaid : 0;
+  var covered = {total: [], infra: [], regions: []};
+  function markCovered(group, cost, paid, budget) {
+    if (paid >= budget) return;
+    var edges = covered[group];
+    edges.push((edges[edges.length - 1] || 0) + cost / budget);
+  }
+
+  Object.keys(cost).forEach(function(server, index) {
+    var infra = index < infraNum;
+    var shared = infra ? 0 : share * (cost[server] - paid[server]);
+    renderFunding(server, paid[server], cost[server], shared);
+
+    // Only fully funded components with known costs contribute a divider.
+    if (!cost[server] || paid[server] + shared < cost[server]) return;
+    markCovered("total", cost[server], totalPaid, sumCost);
+    if (infra) markCovered("infra", cost[server], infraPaid, infraCost);
+    else markCovered("regions", cost[server], regionsPaid, regionsCost);
   });
-});
 
-var i = 0;
-for (var server in data) {
-  if (data.hasOwnProperty(server)) {
-    i++;
-    var val = data[server];
-    var value = 0;
-    var text = '';
-    if (val.toFixed) {
-      text = paid[server].toFixed() + " / " + cost[server].toFixed() + " €";
-    } else if (isArray(val)) {
-      text = paid[server].toFixed() + " / " + cost[server].toFixed() + " €";
-      if (val.length > 2) {
-        text += " (sponsored by " + val[2] + ")";
-      }
-    } else {
-      text = "sponsored by " + val;
+  // Sample actual cost boundaries, always including the last completed component.
+  Object.keys(covered).forEach(function(group) {
+    var edges = covered[group];
+    var count = Math.min(edges.length, maxFundingSteps - 1);
+    var bar = document.getElementById("funding-" + group);
+    for (var i = 1; i <= count; i++) {
+      fundingMarker(bar, edges[Math.ceil(i * edges.length / count) - 1]);
     }
-    var done = (paid[server] >= cost[server] || regionsPaid >= regionsCost) ? " funding-done" : "";
-    var value = (cost[server] > 0) ? 100 * (paid[server] / cost[server]) : 100;
-    elements = document.querySelectorAll("#funding-" + server);
-    elements.forEach(function(element, index, array) {
-      element.className += " ui-progressbar ui-widget ui-widget-content ui-corner-all";
-      element.insertAdjacentHTML("beforeend", '<div class="ui-progressbar-value ui-widget-header ui-corner-left' + (value==100 ? " ui-corner-right" : "") + done + '" style="width: ' + (value).toFixed(0) + '%;"></div>');
-      if (i > infraNum && paid[server] < cost[server]) {
-          element.lastElementChild.style.float = "left";
-          element.lastElementChild.style.border = "0px";
-          value = 100 * (((regionsPaid - sumRegionsDirect) / (regionsCost - sumRegionsDirect)) * ((cost[server] - paid[server]) / cost[server]));
-          element.insertAdjacentHTML("beforeend", '<div class="ui-progressbar-value ui-widget-header ui-corner-left' + (value==100 ? " ui-corner-right" : "") + done + '" style="width: ' + (value).toFixed(0) + '%;"></div>');
-          element.lastElementChild.style.opacity = "30%";
-          element.lastElementChild.style.float = "left";
-      }
-    });
-    elements = document.querySelectorAll("#funding-" + server + " .progress-label");
-    elements.forEach(function(element, index, array) {
-      if (element.textContent !== undefined)
-        element.textContent = text;
-      else
-        element.innerText = text;
-    });
-  }
-}
+  });
 
-var value = 100 * donatedOld / costOld;
-var doneOld = donatedOld >= costOld ? " funding-done" : "";
-elements = document.querySelectorAll("#funding-old");
-elements.forEach(function(element, index, array) {
-  element.className += " ui-progressbar ui-widget ui-widget-content ui-corner-all";
-  element.insertAdjacentHTML("beforeend", '<div class="ui-progressbar-value ui-widget-header ui-corner-left' + (value==100 ? " ui-corner-right" : "") + doneOld + '" style="width: ' + (value).toFixed(0) + '%;"></div>');
-});
-elements = document.querySelectorAll("#funding-old .progress-label");
-elements.forEach(function(element, index, array) {
-  if (element.textContent !== undefined)
-    element.textContent = donatedOld.toFixed() + " € / " + costOld + " € cost " + yearStrOld;
-  else
-    element.innerText = donatedOld.toFixed() + " € / " + costOld + " € cost " + yearStrOld;
-});
+  // Only mask dividers behind the currently visible text, including on hover or tap.
+  var labelSizes = new ResizeObserver(function(entries) {
+    entries.forEach(function(entry) {
+      entry.target.closest(".progressbar").style.setProperty("--label-gap", entry.contentRect.width / 2 + "px");
+    });
+  });
+  document.querySelectorAll(".funding-status span").forEach(function(text) {
+    labelSizes.observe(text);
+  });
+}
 </script>

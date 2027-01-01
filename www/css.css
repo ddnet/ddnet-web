@@ -722,18 +722,126 @@ body:not(#phpbb) .time {
   width: 100%;
 }
 
+.funding-intro,
 .funding-table {
-  width: auto;
+  text-align: left;
+}
+
+.funding-table {
+  width: 100%;
   margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.funding-table td {
+  display: block;
   padding: 0;
 }
 
-.funding-table tr:nth-child(n + 2) td {
-  padding-top: 0.5em;
+.funding-table .funding-bar {
+  padding: 4px 0 12px;
 }
 
-.funding-bar {
-  width: 80%;
+.funding-table td:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0.6em;
+  align-items: baseline;
+}
+
+.funding-table h3 {
+  margin: 0.6em 0;
+}
+
+.funding-table td[colspan] {
+  margin-bottom: 0.6em;
+}
+
+.funding-table .progress-label {
+  position: static;
+  margin-left: auto;
+  width: auto;
+  height: auto;
+  font-size: 0.94em;
+  text-shadow: none;
+}
+
+.funding-table .progressbar {
+  height: 36px;
+  margin: 0;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--darken);
+}
+
+.funding-table .progressbar .ui-progressbar-value {
+  float: left;
+  margin: 0;
+  border: 0;
+  --complete: color-mix(in srgb, var(--funding-done) 26%, var(--bg-block));
+  --partial: color-mix(in srgb, var(--funding-bar) 65%, var(--funding-trough));
+  background: linear-gradient(to right, var(--complete) var(--reached, 0%), var(--partial) 0);
+  mask-image: linear-gradient(to right, black var(--direct, 100%), rgb(0 0 0 / 30%) 0);
+}
+
+.funding-table .progressbar .funding-done {
+  background: var(--complete);
+}
+
+.funding-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(black 16%, transparent 24% 76%, black 84%),
+    linear-gradient(to right, black calc(50% - var(--label-gap)), transparent 0 calc(50% + var(--label-gap)), black 0);
+}
+
+.funding-marker {
+  position: absolute;
+  inset-block: 0;
+  width: 3px;
+  transform: translateX(-50%);
+  background: var(--bg-block);
+}
+
+/* Completed costs can be only a few pixels apart in the overview. */
+:is(#funding-total, #funding-infra, #funding-regions) .funding-marker {
+  width: 1px;
+}
+
+.funding-next {
+  background: var(--link);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--bg-block);
+}
+
+.funding-status {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: bold min(15px, 4.2vw) sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.funding-done + .funding-status::before {
+  content: "✓";
+  margin-right: 0.4em;
+}
+
+button.funding-status {
+  cursor: pointer;
+}
+
+.funding-status:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
 }
 
 .progressbar {
@@ -1070,13 +1178,6 @@ body:not(#phpbb) .time {
 }
 
 @media (max-width: 800px) {
-  .funding-table tr:nth-child(n + 2) td:nth-child(n + 2) {
-    padding-top: 0em;
-  }
-  .funding-table td {
-    display: inline-block;
-    width: 100%;
-  }
   .block7  {
     max-width: 100%;
     overflow: auto;
