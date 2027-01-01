@@ -3,6 +3,8 @@
 var isArray = Array.isArray || function(arr) {
   return Object.prototype.toString.call(arr) == '[object Array]';
 };
+// Each ID maps to an annual cost in euros, [directlyPaid, cost, optionalSponsor],
+// or the name of a sponsor covering the full cost.
 var data = {
   "ddnet":  821 + 60 + 59 + 27 + 6, // includes vpn
   "master2":  [92, 92], // dmit.io
@@ -32,11 +34,11 @@ var data = {
   "aus":      43, // ovh.com
   "zaf":      63, // ivecloud.co.za
 };
-var infraNum = 4; // ddnet ... certs
-var donated = 0;
-var yearStr = "2027";
+var infraNum = 4; // Count of leading infrastructure entries in data (ddnet through certs).
+var donated = 0; // General donations in euros, excluding direct payments in data.
+var yearStr = "2027"; // Funding year for data and donated.
 
-// The only donation total available before 2025 covers the whole period.
+// Amount paid and total cost in euros per period. Donations before 2025 are grouped.
 var pastFunding = [
   {period: "2026", paid: 2857, cost: 3810},
   {period: "2025", paid: 4803, cost: 4803},
@@ -135,7 +137,7 @@ function fundingFill(bar, percent, done) {
   return fill;
 }
 
-var maxFundingSteps = 12;
+var maxFundingSteps = 12; // Milestone limit per bar (12 for monthly goals).
 
 function fundingMarker(bar, fraction, next) {
   var markers = bar.querySelector(".funding-markers");
